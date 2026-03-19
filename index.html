@@ -1,0 +1,218 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+body{padding:20px;background:#fff;color:#111827}
+h2{font-size:16px;font-weight:700;color:#111827;margin-bottom:4px}
+.subtitle{font-size:12px;color:#6b7280;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.card{background:#f9fafb;border:1px solid #E5E7EB;border-radius:12px;padding:16px}
+.card-title{font-size:11px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px}
+.input-group{margin-bottom:10px}
+.input-label{font-size:12px;color:#6b7280;margin-bottom:4px;display:block}
+.input-row{display:flex;align-items:center;gap:8px}
+input[type=range]{flex:1;accent-color:#2563eb}
+.input-value{font-size:13px;font-weight:700;color:#111827;min-width:60px;text-align:right}
+.assumption{font-size:11px;color:#374151;background:#fff;border-left:3px solid #2563EB;padding:8px 10px;border-radius:0 6px 6px 0;margin-bottom:6px;line-height:1.5}
+.tag{display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:10px;padding:1px 6px;border-radius:20px;font-weight:600;margin-left:4px}
+.results{background:#f9fafb;border:1px solid #E5E7EB;border-radius:12px;padding:16px;margin-bottom:16px}
+.results-title{font-size:11px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px}
+.result-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.result-item{text-align:center;background:#fff;border:1px solid #E5E7EB;border-radius:8px;padding:12px}
+.result-value{font-size:20px;font-weight:700;color:#2563eb;display:block}
+.result-label{font-size:10px;color:#6b7280;margin-top:3px;line-height:1.4}
+.divider{border:none;border-top:1px solid #E5E7EB;margin:14px 0}
+.savings-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.saving-item{background:#fff;border:1px solid #E5E7EB;border-radius:8px;padding:12px;text-align:center}
+.saving-value{font-size:18px;font-weight:700;color:#16a34a}
+.saving-label{font-size:10px;color:#6b7280;margin-top:3px;line-height:1.4}
+.saving-detail{font-size:10px;color:#9ca3af;margin-top:4px}
+.highlight{background:#f0fdf4;border:1px solid #BBF7D0;border-radius:10px;padding:14px 16px;margin-bottom:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center}
+.hl-value{font-size:24px;font-weight:700;color:#15803d}
+.hl-label{font-size:11px;color:#166534;margin-top:2px}
+.sources{font-size:10px;color:#9ca3af;line-height:1.6}
+</style>
+
+<h2>:bar_chart: Calculadora de impacto — Spend Hub</h2>
+<p class="subtitle">Basado en datos de GBTA, Aberdeen Group, Certify/Emburse y Navisteps</p>
+
+<div class="grid">
+  <div class="card">
+    <div class="card-title">Tu empresa</div>
+    <div class="input-group">
+      <label class="input-label">Empleados que generan gastos</label>
+      <div class="input-row">
+        <input type="range" id="employees" min="10" max="500" value="100" oninput="calc()">
+        <span class="input-value" id="employees-val">100</span>
+      </div>
+    </div>
+    <div class="input-group">
+      <label class="input-label">Gastos por empleado por mes</label>
+      <div class="input-row">
+        <input type="range" id="expenses" min="1" max="10" value="3" oninput="calc()">
+        <span class="input-value" id="expenses-val">3</span>
+      </div>
+    </div>
+    <div class="input-group">
+      <label class="input-label">Costo hora promedio empleado (USD)</label>
+      <div class="input-row">
+        <input type="range" id="emp-hourly" min="10" max="60" value="20" step="5" oninput="calc()">
+        <span class="input-value" id="emp-hourly-val">$20</span>
+      </div>
+    </div>
+    <div class="input-group">
+      <label class="input-label">Costo hora promedio finanzas (USD)</label>
+      <div class="input-row">
+        <input type="range" id="fin-hourly" min="15" max="80" value="30" step="5" oninput="calc()">
+        <span class="input-value" id="fin-hourly-val">$30</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Supuestos — datos de mercado</div>
+    <div class="assumption">:stopwatch: Empleado tarda <strong>5 min</strong> en completar el reporte <span class="tag">Navisteps</span></div>
+    <div class="assumption">:necktie: Manager tarda <strong>5 min</strong> en revisar y aprobar <span class="tag">GBTA</span></div>
+    <div class="assumption">:briefcase: Finanzas tarda <strong>10 min</strong> en reconciliar y procesar <span class="tag">GBTA</span></div>
+    <div class="assumption">:warning: <strong>20% de reportes</strong> tienen errores → <strong>+18 min</strong> para corregir <span class="tag">Certify</span></div>
+    <div class="assumption">:date: Ciclo promedio de <strong>9 días</strong> desde envío hasta reembolso <span class="tag">GBTA</span></div>
+    <div class="assumption">:zap: Spend Hub reduce el tiempo de procesamiento hasta un <strong>90%</strong> <span class="tag">Aberdeen</span></div>
+  </div>
+</div>
+
+<div class="results">
+  <div class="results-title">Situación actual — sin Spend Hub</div>
+  <div class="result-grid">
+    <div class="result-item">
+      <span class="result-value" id="total-reports">300</span>
+      <div class="result-label">Reportes por mes</div>
+    </div>
+    <div class="result-item">
+      <span class="result-value" id="emp-hours">25h</span>
+      <div class="result-label">Horas empleados<br>completando reportes</div>
+    </div>
+    <div class="result-item">
+      <span class="result-value" id="fin-hours">50h</span>
+      <div class="result-label">Horas finanzas<br>procesando</div>
+    </div>
+    <div class="result-item">
+      <span class="result-value" id="error-cost">$540</span>
+      <div class="result-label">Costo extra por<br>errores y correcciones</div>
+    </div>
+  </div>
+  <hr class="divider">
+  <div class="results-title">Costo total mensual estimado</div>
+  <div class="result-grid">
+    <div class="result-item">
+      <span class="result-value" id="cost-emp">$500</span>
+      <div class="result-label">Costo horas empleados</div>
+    </div>
+    <div class="result-item">
+      <span class="result-value" id="cost-fin">$1,500</span>
+      <div class="result-label">Costo horas finanzas</div>
+    </div>
+    <div class="result-item">
+      <span class="result-value" id="cost-errors">$540</span>
+      <div class="result-label">Costo de errores</div>
+    </div>
+    <div class="result-item" style="background:#fff7ed;border-color:#fed7aa">
+      <span class="result-value" id="cost-total" style="color:#c2410c">$2,540</span>
+      <div class="result-label" style="color:#9a3412">Costo total mensual</div>
+    </div>
+  </div>
+</div>
+
+<div class="highlight">
+  <div>
+    <div class="hl-value" id="save-monthly">$2,286</div>
+    <div class="hl-label">Ahorro mensual estimado</div>
+  </div>
+  <div>
+    <div class="hl-value" id="save-annual">$27,432</div>
+    <div class="hl-label">Ahorro anual estimado</div>
+  </div>
+  <div>
+    <div class="hl-value" id="save-days">62 días</div>
+    <div class="hl-label">Días de trabajo recuperados al año</div>
+  </div>
+</div>
+
+<div class="results">
+  <div class="results-title">Mejoras operativas con Spend Hub</div>
+  <div class="savings-grid">
+    <div class="saving-item">
+      <div class="saving-value" id="cycle-reduction">~8hs</div>
+      <div class="saving-label">Ciclo de aprobación</div>
+      <div class="saving-detail">Vs. 9 días hábiles hoy</div>
+    </div>
+    <div class="saving-item">
+      <div class="saving-value">-90%</div>
+      <div class="saving-label">Reducción de errores</div>
+      <div class="saving-detail">Por validación IA automática</div>
+    </div>
+    <div class="saving-item">
+      <div class="saving-value" id="reports-auto">270</div>
+      <div class="saving-label">Reportes procesados sin intervención manual</div>
+      <div class="saving-detail">90% del total mensual</div>
+    </div>
+    <div class="saving-item">
+      <div class="saving-value" id="annual-hours">~750h</div>
+      <div class="saving-label">Horas recuperadas al año</div>
+      <div class="saving-detail">Entre empleados y finanzas</div>
+    </div>
+  </div>
+</div>
+
+<div class="sources">
+  <strong>Fuentes:</strong> Global Business Travel Association (GBTA) · Aberdeen Group · Certify/Emburse Expense Management Benchmark · Navisteps Industry Report. Reducción del 90% basada en benchmark de Aberdeen Group para empresas que implementan automatización de expense management. Los resultados reales varían según industria, región y procesos actuales. Datos orientativos para SMBs y mid-market (50–500 empleados).
+</div>
+
+<script>
+function fmt(n){
+  if(n>=1000000) return '$'+Math.round(n/1000)+'K'
+  if(n>=1000) return '$'+Math.round(n).toLocaleString('en-US')
+  return '$'+Math.round(n)
+}
+function calc(){
+  const emp=+document.getElementById('employees').value
+  const exp=+document.getElementById('expenses').value
+  const empH=+document.getElementById('emp-hourly').value
+  const finH=+document.getElementById('fin-hourly').value
+
+  document.getElementById('employees-val').textContent=emp
+  document.getElementById('expenses-val').textContent=exp
+  document.getElementById('emp-hourly-val').textContent='$'+empH
+  document.getElementById('fin-hourly-val').textContent='$'+finH
+
+  const reports=emp*exp
+  const errorReports=Math.round(reports*0.20)
+  const empHours=reports*5/60
+  const mgrHours=reports*5/60
+  const finHours=reports*10/60
+  const errorHours=errorReports*18/60
+  const totalHours=empHours+mgrHours+finHours+errorHours
+
+  const costEmp=(empHours+mgrHours)*empH
+  const costFin=finHours*finH
+  const costErrors=errorHours*((empH+finH)/2)
+  const costTotal=costEmp+costFin+costErrors
+
+  const saveMonthly=costTotal*0.90
+  const saveAnnual=saveMonthly*12
+  const saveDays=Math.round((totalHours*0.90)*12/8)
+  const annualHours=Math.round(totalHours*0.90*12)
+
+  document.getElementById('total-reports').textContent=reports.toLocaleString()
+  document.getElementById('emp-hours').textContent=Math.round(empHours+mgrHours)+'h'
+  document.getElementById('fin-hours').textContent=Math.round(finHours)+'h'
+  document.getElementById('error-cost').textContent=fmt(costErrors)
+  document.getElementById('cost-emp').textContent=fmt(costEmp)
+  document.getElementById('cost-fin').textContent=fmt(costFin)
+  document.getElementById('cost-errors').textContent=fmt(costErrors)
+  document.getElementById('cost-total').textContent=fmt(costTotal)
+  document.getElementById('save-monthly').textContent=fmt(saveMonthly)
+  document.getElementById('save-annual').textContent=fmt(saveAnnual)
+  document.getElementById('save-days').textContent=saveDays+' días'
+  document.getElementById('reports-auto').textContent=Math.round(reports*0.90)
+  document.getElementById('annual-hours').textContent='~'+annualHours+'h'
+}
+calc()
+</script>
